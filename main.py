@@ -2,7 +2,8 @@
 """One-line elevator excuse for the make.fun bounty.
 
 Management deleted floor 13 from the panel and called it 14, so the
-elevator stops in the lie between them. One line, 125 characters.
+elevator stops in the lie between them. One line, 125 characters,
+inside the 1-160 character gate, with no wrapping quotation marks.
 Standard library only, deterministic output.
 """
 import os
@@ -20,6 +21,8 @@ def verify(line):
         raise ValueError("line must be exactly one line")
     if line.startswith('"') or line.startswith("'"):
         raise ValueError("line must not be wrapped in quotation marks")
+    if line != line.strip():
+        raise ValueError("line must not have surrounding whitespace")
 
 
 def main():
